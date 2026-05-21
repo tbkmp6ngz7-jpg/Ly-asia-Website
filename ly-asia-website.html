@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ly-Asia | China-Thai Spezialitäten – Authentische asiatische Küche in Herzogenrath-Kohlscheid. Lieferservice & Abholung. Tel: 02407 – 90 87 93">
+  <title>Ly-Asia | China-Thai Spezialitäten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Karla:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:   #000000;
+      --bg:      #0a0a0a;
+      --bg2:     #111111;
+      --bg3:     #1a1a1a;
+      --gold:    #D4AF37;
+      --gold2:   #F0D060;
+      --gold3:   #9A7B1A;
+      --red:     #C0392B;
+      --red2:    #E74C3C;
+      --text:    #F0EAD6;
+      --muted:   #888880;
+      --border:  rgba(212,175,55,0.2);
+      --glass:   rgba(212,175,55,0.06);
+      --radius:  12px;
+      --nav-h:   72px;
+      --t:       250ms cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--text); font-family: 'Karla', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Playfair Display SC', serif; line-height: 1.2; }
+    a { color: inherit; text-decoration: none; cursor: pointer; }
+    ::selection { background: var(--gold3); color: #fff; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold3); border-radius: 3px; }
+
+    @keyframes fadeUp  { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+    @keyframes glow    { 0%,100% { text-shadow:0 0 20px rgba(212,175,55,.4),0 0 40px rgba(212,175,55,.2); } 50% { text-shadow:0 0 50px rgba(212,175,55,.9),0 0 100px rgba(212,175,55,.4); } }
+    @keyframes lantern { 0%,100% { transform:rotate(-6deg) translateY(0); } 50% { transform:rotate(6deg) translateY(-10px); } }
+    @keyframes petals  { 0% { transform:translateY(-10px) rotate(0deg); opacity:0; } 20% { opacity:.9; } 100% { transform:translateY(110vh) rotate(720deg); opacity:0; } }
+    @keyframes pulse   { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+    @keyframes float   { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+    @keyframes navIn   { from { transform:translateY(-100%); } to { transform:translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+    .reveal { opacity:0; transform:translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ===== NAV ===== */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      height:var(--nav-h); display:flex; align-items:center; justify-content:space-between;
+      padding:0 clamp(1rem,4vw,2.5rem);
+      background:rgba(10,10,10,.85); backdrop-filter:blur(20px) saturate(150%);
+      border-bottom:1px solid var(--border);
+      transition:background var(--t), box-shadow var(--t);
+      animation: navIn .6s ease both;
+    }
+    nav.scrolled { background:rgba(10,10,10,.97); box-shadow:0 4px 40px rgba(0,0,0,.6); }
+    .nav-logo { font-family:'Playfair Display SC',serif; font-size:1.35rem; font-weight:700; color:var(--gold); letter-spacing:.08em; display:flex; align-items:center; gap:10px; }
+    .nav-logo svg { width:30px; height:30px; }
+    .nav-links { display:flex; align-items:center; gap:1.8rem; list-style:none; }
+    .nav-links a { font-size:.82rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); transition:color var(--t); position:relative; padding-bottom:3px; }
+    .nav-links a::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:right; transition:transform var(--t); }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-links a:hover::after { transform:scaleX(1); transform-origin:left; }
+    .nav-cta { background:var(--gold) !important; color:var(--black) !important; padding:7px 16px; border-radius:4px; font-weight:700 !important; font-size:.78rem !important; transition:background var(--t),transform var(--t) !important; }
+    .nav-cta::after { display:none !important; }
+    .nav-cta:hover { background:var(--gold2) !important; transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--gold); border-radius:2px; transition:var(--t); }
+    .hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+    .mobile-menu { display:none; position:fixed; top:var(--nav-h); left:0; right:0; background:rgba(10,10,10,.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem; z-index:99; flex-direction:column; gap:1rem; }
+    .mobile-menu.open { display:flex; animation:fadeIn .25s ease both; }
+    .mobile-menu a { font-size:.95rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:.5rem 0; border-bottom:1px solid var(--border); transition:color var(--t); }
+    .mobile-menu a:hover { color:var(--gold); }
+    .mobile-menu a:last-child { border-bottom:none; }
+
+    /* ===== HERO ===== */
+    #start {
+      position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; overflow:hidden; padding:calc(var(--nav-h) + 2rem) 1.5rem 4rem;
+    }
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(192,57,43,.14) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 80% at 80% 50%, rgba(212,175,55,.09) 0%, transparent 60%),
+                  radial-gradient(ellipse 80% 80% at 20% 100%, rgba(212,175,55,.07) 0%, transparent 60%), var(--bg);
+    }
+    .hero-grid {
+      position:absolute; inset:0; z-index:1;
+      background-image: linear-gradient(rgba(212,175,55,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,.04) 1px, transparent 1px);
+      background-size:60px 60px;
+      mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    }
+    .hero-circle { position:absolute; border-radius:50%; z-index:1; border:1px solid rgba(212,175,55,.07); pointer-events:none; }
+    .hero-circle.c1 { width:500px;height:500px; left:50%;top:50%; transform:translate(-50%,-50%); }
+    .hero-circle.c2 { width:700px;height:700px; left:50%;top:50%; transform:translate(-50%,-50%); border-color:rgba(212,175,55,.04); }
+    .hero-circle.c3 { width:950px;height:950px; left:50%;top:50%; transform:translate(-50%,-50%); border-color:rgba(212,175,55,.025); }
+    .lanterns { position:absolute; top:0; left:0; right:0; z-index:2; pointer-events:none; }
+    .lantern { position:absolute; top:-20px; animation:lantern 4s ease-in-out infinite; }
+    .lantern:nth-child(1){left:7%;animation-delay:0s;}
+    .lantern:nth-child(2){left:18%;animation-delay:.9s;}
+    .lantern:nth-child(3){right:10%;animation-delay:1.8s;}
+    .lantern:nth-child(4){right:22%;animation-delay:.4s;}
+    .petals-container { position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+    .petal { position:absolute; top:-10px; animation:petals linear infinite; opacity:0; }
+    .hero-content { position:relative; z-index:10; max-width:820px; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:var(--glass); border:1px solid var(--border); border-radius:100px; padding:6px 18px; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; animation:fadeUp .8s ease .2s both; backdrop-filter:blur(10px); }
+    .hero-badge .dot { width:6px;height:6px; background:var(--red2); border-radius:50%; animation:pulse 2s infinite; }
+    .hero-chinese { font-family:'Noto Serif SC',serif; font-size:clamp(.9rem,2.5vw,1.3rem); color:var(--gold3); letter-spacing:.3em; margin-bottom:.4rem; animation:fadeUp .8s ease .4s both; }
+    .hero-title { font-size:clamp(2.8rem,8vw,7rem); font-weight:700; letter-spacing:.02em; color:var(--text); margin-bottom:.15em; animation:fadeUp .8s ease .5s both, glow 4s ease-in-out 1.5s infinite; line-height:1; }
+    .hero-title span { color:var(--gold); }
+    .hero-subtitle { font-family:'Playfair Display SC',serif; font-size:clamp(.95rem,2.2vw,1.25rem); color:var(--muted); letter-spacing:.15em; margin-bottom:1rem; animation:fadeUp .8s ease .65s both; }
+    .hero-divider { display:flex; align-items:center; justify-content:center; gap:16px; margin:1.5rem auto; animation:fadeUp .8s ease .75s both; }
+    .hero-divider-line { width:80px; height:1px; background:linear-gradient(90deg,transparent,var(--gold3)); }
+    .hero-divider-line.r { background:linear-gradient(90deg,var(--gold3),transparent); }
+    .hero-ctas { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; animation:fadeUp .8s ease .9s both; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:6px; font-family:'Karla',sans-serif; font-size:.9rem; font-weight:700; letter-spacing:.05em; cursor:pointer; transition:all var(--t); border:none; text-transform:uppercase; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%); color:var(--black); box-shadow:0 4px 24px rgba(212,175,55,.3); }
+    .btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(212,175,55,.5); }
+    .btn-outline { background:transparent; color:var(--gold); border:1px solid var(--gold); }
+    .btn-outline:hover { background:rgba(212,175,55,.1); transform:translateY(-2px); }
+    .hero-info { display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; margin-top:3rem; animation:fadeUp .8s ease 1.1s both; }
+    .hero-info-item { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:.78rem; color:var(--muted); }
+    .hero-info-item strong { color:var(--gold); font-size:.92rem; }
+    .scroll-indicator { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); z-index:10; display:flex; flex-direction:column; align-items:center; gap:6px; animation:float 2.5s ease-in-out infinite; opacity:.5; }
+    .scroll-indicator span { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+    .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom,var(--gold),transparent); }
+
+    /* ===== SECTIONS ===== */
+    section { padding:clamp(4rem,8vw,7rem) clamp(1rem,5vw,3rem); }
+    .container { max-width:1200px; margin:0 auto; }
+    .section-label { display:inline-flex; align-items:center; gap:8px; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:.7rem; }
+    .section-label::before { content:''; width:22px; height:1px; background:var(--gold); }
+    .section-title { font-size:clamp(1.9rem,4vw,2.8rem); color:var(--text); margin-bottom:.5rem; }
+    .section-sub { font-size:.95rem; color:var(--muted); line-height:1.7; max-width:540px; }
+    .ink-divider { width:100%; height:28px; overflow:hidden; }
+    .ink-divider svg { width:100%; height:100%; }
+
+    /* ===== ABOUT ===== */
+    #about { background:var(--bg2); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .about-text p { color:var(--muted); line-height:1.8; margin-bottom:1rem; }
+    .about-stat { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-top:2rem; }
+    .stat-box { background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; }
+    .stat-box .num { font-size:2rem; font-weight:700; color:var(--gold); font-family:'Playfair Display SC',serif; }
+    .stat-box .lbl { font-size:.78rem; color:var(--muted); margin-top:2px; }
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .feature-card { background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); padding:2rem 1.5rem; text-align:center; transition:border-color var(--t),transform var(--t),box-shadow var(--t); cursor:default; }
+    .feature-card:hover { border-color:var(--gold); transform:translateY(-4px); box-shadow:0 12px 40px rgba(212,175,55,.15); }
+    .feature-icon { width:54px;height:54px; margin:0 auto 1rem; background:linear-gradient(135deg,rgba(212,175,55,.15),rgba(212,175,55,.05)); border:1px solid var(--border); border-radius:13px; display:flex; align-items:center; justify-content:center; }
+    .feature-icon svg { width:26px;height:26px; color:var(--gold); }
+    .feature-card h3 { font-size:1.05rem; margin-bottom:.45rem; }
+    .feature-card p { font-size:.85rem; color:var(--muted); line-height:1.6; }
+
+    /* ===== MENU ===== */
+    #karte { background:var(--bg); }
+    .menu-header { text-align:center; margin-bottom:2.5rem; }
+    .menu-note { font-size:.75rem; color:var(--muted); margin-top:.3rem; font-style:italic; }
+    .menu-note a { color:var(--gold); }
+    .menu-tabs { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; margin-bottom:2.5rem; }
+    .tab-btn { display:flex; align-items:center; gap:5px; background:var(--glass); border:1px solid var(--border); color:var(--muted); border-radius:100px; padding:7px 15px; font-size:.78rem; font-weight:500; letter-spacing:.04em; cursor:pointer; transition:all var(--t); font-family:'Karla',sans-serif; }
+    .tab-btn:hover { color:var(--gold); border-color:rgba(212,175,55,.4); }
+    .tab-btn.active { background:var(--gold); color:var(--black); border-color:var(--gold); font-weight:700; }
+    .tab-btn svg { width:14px;height:14px; }
+    .menu-panel { display:none; }
+    .menu-panel.active { display:block; animation:fadeIn .3s ease both; }
+
+    /* Category sub-header */
+    .cat-header { margin:2rem 0 1rem; }
+    .cat-header h3 { font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); font-family:'Karla',sans-serif; display:flex; align-items:center; gap:10px; }
+    .cat-header h3::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--border),transparent); }
+    .cat-header p { font-size:.75rem; color:var(--muted); margin-top:2px; font-style:italic; }
+
+    /* Special info box for MASI/BAMI */
+    .masi-info-box { background:linear-gradient(135deg,rgba(192,57,43,.08),rgba(212,175,55,.06)); border:1px solid rgba(212,175,55,.25); border-radius:14px; padding:1.25rem 1.5rem; margin-bottom:1.5rem; display:flex; align-items:flex-start; gap:12px; }
+    .masi-info-box svg { width:20px;height:20px; color:var(--gold); flex-shrink:0; margin-top:2px; }
+    .masi-info-box p { font-size:.82rem; color:var(--text); line-height:1.6; }
+    .masi-badges { display:flex; gap:.6rem; margin-bottom:1rem; flex-wrap:wrap; }
+    .masi-badge { display:inline-flex; align-items:center; gap:6px; border-radius:8px; padding:8px 14px; font-size:.8rem; font-weight:700; }
+    .masi-badge.a { background:rgba(192,57,43,.2); border:1px solid rgba(192,57,43,.4); color:var(--red2); }
+    .masi-badge.b { background:rgba(212,175,55,.15); border:1px solid rgba(212,175,55,.35); color:var(--gold); }
+
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:.9rem; }
+    .menu-grid.wide { grid-template-columns:1fr; max-width:800px; }
+    .menu-card { background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem 1.3rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; transition:all var(--t); cursor:default; backdrop-filter:blur(8px); }
+    .menu-card:hover { border-color:rgba(212,175,55,.5); background:rgba(212,175,55,.07); transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,0,0,.3); }
+    .menu-card .num { font-size:.68rem; font-weight:700; color:var(--gold3); letter-spacing:.06em; margin-bottom:3px; }
+    .menu-card .name { font-size:.92rem; font-weight:600; color:var(--text); line-height:1.4; }
+    .menu-card .desc { font-size:.78rem; color:var(--muted); margin-top:3px; line-height:1.5; }
+    .menu-card .tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+    .tag { display:inline-block; font-size:.62rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; padding:2px 7px; border-radius:100px; }
+    .tag-scharf { background:rgba(192,57,43,.2); color:var(--red2); border:1px solid rgba(192,57,43,.3); }
+    .tag-pikant { background:rgba(212,100,0,.2); color:#F97316; border:1px solid rgba(212,100,0,.3); }
+    .tag-veg { background:rgba(34,197,94,.12); color:#4ade80; border:1px solid rgba(34,197,94,.2); }
+    .tag-special { background:rgba(212,175,55,.15); color:var(--gold); border:1px solid rgba(212,175,55,.3); }
+    .tag-pa { background:rgba(139,92,246,.15); color:#A78BFA; border:1px solid rgba(139,92,246,.25); }
+    .price { font-family:'Playfair Display SC',serif; font-size:1.05rem; font-weight:700; color:var(--gold); white-space:nowrap; flex-shrink:0; }
+    .price.dual { text-align:center; }
+    .price.dual small { display:block; font-size:.6rem; font-weight:400; color:var(--muted); font-family:'Karla',sans-serif; letter-spacing:.06em; }
+
+    /* Menü detail cards */
+    .menue-card { background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; transition:all var(--t); cursor:default; }
+    .menue-card:hover { border-color:rgba(212,175,55,.5); transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,.3); }
+    .menue-card .menue-num { font-size:.65rem; font-weight:700; color:var(--gold3); letter-spacing:.1em; text-transform:uppercase; margin-bottom:.3rem; }
+    .menue-card .menue-name { font-size:1.05rem; font-weight:700; color:var(--text); margin-bottom:.75rem; }
+    .menue-card .menue-price { font-family:'Playfair Display SC',serif; font-size:1.4rem; font-weight:700; color:var(--gold); margin-bottom:.75rem; }
+    .menue-card ul { list-style:none; }
+    .menue-card ul li { font-size:.82rem; color:var(--muted); padding:.25rem 0; border-bottom:1px solid rgba(212,175,55,.06); display:flex; align-items:flex-start; gap:8px; line-height:1.4; }
+    .menue-card ul li::before { content:''; width:4px;height:4px; background:var(--gold3); border-radius:50%; flex-shrink:0; margin-top:6px; }
+    .menue-card ul li:last-child { border-bottom:none; }
+    .menues-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.2rem; }
+
+    /* ===== HOURS ===== */
+    #oeffnungszeiten { background:var(--bg2); }
+    .hours-layout { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+    .hours-card { background:var(--glass); border:1px solid var(--border); border-radius:18px; padding:2.5rem; backdrop-filter:blur(12px); }
+    .hours-row { display:flex; justify-content:space-between; align-items:center; padding:.9rem 0; border-bottom:1px solid rgba(212,175,55,.08); }
+    .hours-row:last-child { border-bottom:none; }
+    .hours-row .day { font-weight:600; font-size:.88rem; }
+    .hours-row .time { font-size:.82rem; color:var(--muted); text-align:right; }
+    .hours-row .time span { display:block; }
+    .hours-row .time.closed { color:var(--red); }
+    .only-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(192,57,43,.14); border:1px solid rgba(192,57,43,.28); color:var(--red2); border-radius:8px; padding:11px 18px; font-size:.83rem; font-weight:600; margin-top:1.5rem; }
+    .hours-right { display:flex; flex-direction:column; gap:1.5rem; }
+    .phone-box { background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(212,175,55,.04)); border:1px solid var(--border); border-radius:16px; padding:2rem; text-align:center; }
+    .phone-box p { font-size:.75rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin-bottom:.4rem; }
+    .phone-box a { font-family:'Playfair Display SC',serif; font-size:1.7rem; font-weight:700; color:var(--gold); display:block; transition:color var(--t); }
+    .phone-box a:hover { color:var(--gold2); }
+    .address-box { background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:1.2rem 1.5rem; }
+    .address-box strong { color:var(--text); display:block; margin-bottom:4px; font-size:.85rem; }
+    .address-box p { font-size:.82rem; color:var(--muted); line-height:1.8; }
+    .deco-chinese { font-family:'Noto Serif SC',serif; font-size:4rem; color:rgba(212,175,55,.07); font-weight:700; text-align:center; pointer-events:none; line-height:1; }
+
+    /* ===== LIEFERSERVICE ===== */
+    #lieferservice { background:var(--bg); }
+    .delivery-hero { background:linear-gradient(135deg,rgba(212,175,55,.1) 0%,rgba(192,57,43,.07) 100%); border:1px solid var(--border); border-radius:22px; padding:clamp(2rem,5vw,4rem); text-align:center; position:relative; overflow:hidden; }
+    .delivery-hero::before { content:'外卖'; font-family:'Noto Serif SC',serif; position:absolute; right:2rem; bottom:-1rem; font-size:8rem; color:rgba(212,175,55,.04); font-weight:700; pointer-events:none; line-height:1; }
+    .delivery-number { font-family:'Playfair Display SC',serif; font-size:clamp(2.5rem,6vw,4.5rem); font-weight:700; color:var(--gold); display:block; margin:.8rem 0; text-shadow:0 0 40px rgba(212,175,55,.3); }
+    .delivery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:2.5rem; }
+    .delivery-card { background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; text-align:center; transition:all var(--t); cursor:default; }
+    .delivery-card:hover { border-color:var(--gold); transform:translateY(-3px); box-shadow:0 10px 28px rgba(212,175,55,.14); }
+    .delivery-card .dc-icon { width:46px;height:46px; margin:0 auto 1rem; }
+    .delivery-card h3 { font-size:.95rem; margin-bottom:.4rem; }
+    .delivery-card p { font-size:.82rem; color:var(--muted); }
+
+    /* Liefergebiete table */
+    .liefer-table { width:100%; border-collapse:collapse; margin-top:2rem; }
+    .liefer-table th, .liefer-table td { padding:.8rem 1rem; text-align:left; border-bottom:1px solid var(--border); font-size:.85rem; }
+    .liefer-table th { color:var(--gold); font-weight:700; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; background:var(--glass); }
+    .liefer-table td { color:var(--muted); }
+    .liefer-table td:first-child { color:var(--gold); font-weight:700; font-size:1rem; font-family:'Playfair Display SC',serif; }
+    .liefer-table tr:last-child td { border-bottom:none; }
+    .liefer-table tr:hover td { background:rgba(212,175,55,.03); }
+
+    /* ===== IMPRESSUM ===== */
+    #impressum { background:var(--bg3); }
+    .impressum-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.3rem; }
+    .impressum-card { background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); padding:1.4rem; }
+    .impressum-card h3 { font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:.7rem; font-family:'Karla',sans-serif; }
+    .impressum-card p { font-size:.84rem; color:var(--muted); line-height:1.8; }
+    .impressum-card a { color:var(--gold); }
+    .impressum-card a:hover { color:var(--gold2); text-decoration:underline; }
+
+    /* ===== FOOTER ===== */
+    footer { background:var(--black); border-top:1px solid var(--border); padding:clamp(3rem,6vw,5rem) clamp(1rem,5vw,3rem) 2rem; }
+    .footer-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+    .footer-brand .logo { font-family:'Playfair Display SC',serif; font-size:1.45rem; color:var(--gold); margin-bottom:1rem; }
+    .footer-brand p { font-size:.84rem; color:var(--muted); line-height:1.7; max-width:290px; }
+    .footer-brand .chinese { font-family:'Noto Serif SC',serif; font-size:1.1rem; color:var(--gold3); letter-spacing:.3em; display:block; margin-top:.7rem; }
+    .footer-col h4 { font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:.9rem; font-family:'Karla',sans-serif; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:.45rem; }
+    .footer-col ul li a { font-size:.84rem; color:var(--muted); transition:color var(--t); }
+    .footer-col ul li a:hover { color:var(--gold); }
+    .footer-col p { font-size:.84rem; color:var(--muted); line-height:1.8; }
+    .footer-bottom { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:2rem; font-size:.78rem; color:var(--muted); flex-wrap:wrap; gap:.5rem; }
+    .footer-bottom a { color:var(--gold3); }
+    .footer-bottom a:hover { color:var(--gold); }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top { position:fixed; bottom:2rem; right:1.5rem; z-index:50; width:44px;height:44px; border-radius:50%; background:var(--gold); color:var(--black); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(212,175,55,.4); cursor:pointer; border:none; transition:all var(--t); opacity:0; pointer-events:none; }
+    .back-top.show { opacity:1; pointer-events:auto; }
+    .back-top:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(212,175,55,.5); }
+    .back-top svg { width:20px;height:20px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width:1024px) {
+      .about-grid { grid-template-columns:1fr; }
+      .hours-layout { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:768px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .features-grid { grid-template-columns:1fr; }
+      .delivery-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; gap:2rem; }
+      .footer-bottom { flex-direction:column; text-align:center; }
+      .about-stat { grid-template-columns:repeat(2,1fr); }
+      .menu-grid { grid-template-columns:1fr; }
+      .menues-grid { grid-template-columns:1fr; }
+      .liefer-table { font-size:.78rem; }
+    }
+    @media (max-width:480px) {
+      .hero-ctas { flex-direction:column; align-items:center; }
+      .btn { width:100%; justify-content:center; }
+      .tab-btn { font-size:.72rem; padding:6px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Hauptnavigation">
+  <a class="nav-logo" href="#start" aria-label="Ly-Asia Startseite">
+    <svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="14" stroke="#D4AF37" stroke-width="1"/><path d="M7 15 Q11 7 15 15 Q19 23 23 15" stroke="#D4AF37" stroke-width="1.5" fill="none"/><circle cx="15" cy="15" r="2" fill="#D4AF37"/></svg>
+    Ly-Asia
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#start">Start</a></li>
+    <li><a href="#karte">Karte & Preise</a></li>
+    <li><a href="#lieferservice">Lieferservice</a></li>
+    <li><a href="#impressum">Impressum</a></li>
+    <li><a href="https://www.ly-asia.de/images/Ly-Asia-Speisekarte.pdf" target="_blank" rel="noopener" class="nav-cta" download>PDF Download</a></li>
+  </ul>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="menu">
+  <a href="#start" role="menuitem">Start</a>
+  <a href="#karte" role="menuitem">Karte & Preise</a>
+  <a href="#oeffnungszeiten" role="menuitem">Öffnungszeiten</a>
+  <a href="#lieferservice" role="menuitem">Lieferservice</a>
+  <a href="#impressum" role="menuitem">Impressum</a>
+  <a href="https://www.ly-asia.de/images/Ly-Asia-Speisekarte.pdf" target="_blank" rel="noopener" download role="menuitem">PDF herunterladen</a>
+</div>
+
+<!-- HERO -->
+<section id="start" aria-label="Willkommen bei Ly-Asia">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-circle c1" aria-hidden="true"></div>
+  <div class="hero-circle c2" aria-hidden="true"></div>
+  <div class="hero-circle c3" aria-hidden="true"></div>
+  <div class="lanterns" aria-hidden="true">
+    <div class="lantern"><svg width="20" height="46" viewBox="0 0 20 46" fill="none"><line x1="10" y1="0" x2="10" y2="7" stroke="#D4AF37" stroke-width="1"/><rect x="2" y="7" width="16" height="26" rx="8" fill="#C0392B" fill-opacity=".7" stroke="#D4AF37" stroke-width=".8"/><rect x="6" y="9" width="8" height="22" rx="4" fill="rgba(255,180,0,.25)"/><line x1="10" y1="33" x2="10" y2="41" stroke="#D4AF37" stroke-width="1"/><path d="M7 41 Q10 46 13 41" stroke="#D4AF37" stroke-width=".8" fill="none"/></svg></div>
+    <div class="lantern"><svg width="16" height="38" viewBox="0 0 16 38" fill="none"><line x1="8" y1="0" x2="8" y2="5" stroke="#D4AF37" stroke-width="1"/><rect x="1" y="5" width="14" height="22" rx="7" fill="#8B0000" fill-opacity=".75" stroke="#D4AF37" stroke-width=".8"/><rect x="4" y="7" width="8" height="18" rx="4" fill="rgba(255,160,0,.2)"/><line x1="8" y1="27" x2="8" y2="34" stroke="#D4AF37" stroke-width="1"/><path d="M5 34 Q8 38 11 34" stroke="#D4AF37" stroke-width=".8" fill="none"/></svg></div>
+    <div class="lantern"><svg width="20" height="46" viewBox="0 0 20 46" fill="none"><line x1="10" y1="0" x2="10" y2="7" stroke="#D4AF37" stroke-width="1"/><rect x="2" y="7" width="16" height="26" rx="8" fill="#C0392B" fill-opacity=".6" stroke="#D4AF37" stroke-width=".8"/><rect x="6" y="9" width="8" height="22" rx="4" fill="rgba(255,200,0,.2)"/><line x1="10" y1="33" x2="10" y2="41" stroke="#D4AF37" stroke-width="1"/><path d="M7 41 Q10 46 13 41" stroke="#D4AF37" stroke-width=".8" fill="none"/></svg></div>
+    <div class="lantern"><svg width="16" height="38" viewBox="0 0 16 38" fill="none"><line x1="8" y1="0" x2="8" y2="5" stroke="#D4AF37" stroke-width="1"/><rect x="1" y="5" width="14" height="22" rx="7" fill="#8B0000" fill-opacity=".8" stroke="#D4AF37" stroke-width=".8"/><rect x="4" y="7" width="8" height="18" rx="4" fill="rgba(255,140,0,.2)"/><line x1="8" y1="27" x2="8" y2="34" stroke="#D4AF37" stroke-width="1"/><path d="M5 34 Q8 38 11 34" stroke="#D4AF37" stroke-width=".8" fill="none"/></svg></div>
+  </div>
+  <div class="petals-container" aria-hidden="true" id="petalsContainer"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot" aria-hidden="true"></span>Herzogenrath-Kohlscheid · Gültig ab 29.04.2026</div>
+    <p class="hero-chinese" aria-hidden="true">中泰美食专家</p>
+    <h1 class="hero-title">LY-<span>ASIA</span></h1>
+    <p class="hero-subtitle">China-Thai Spezialitäten</p>
+    <div class="hero-divider" aria-hidden="true">
+      <div class="hero-divider-line"></div>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1L9 17M1 9L17 9M3.5 3.5L14.5 14.5M3.5 14.5L14.5 3.5" stroke="#D4AF37" stroke-width=".7" opacity=".4"/><circle cx="9" cy="9" r="2" fill="#D4AF37"/></svg>
+      <div class="hero-divider-line r"></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#karte" class="btn btn-gold">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Zur Speisekarte
+      </a>
+      <a href="tel:024079087 93" class="btn btn-outline">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3-8.63A2 2 0 0 1 3.78 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
+        02407 – 90 87 93
+      </a>
+    </div>
+    <div class="hero-info" role="contentinfo">
+      <div class="hero-info-item"><strong>Mi – Fr</strong><span>11:30 – 14:30 & 17:00 – 21:00</span></div>
+      <div class="hero-info-item"><strong>Sa, So & Feiertage</strong><span>12:00 – 14:30 & 17:00 – 21:00</span></div>
+      <div class="hero-info-item"><strong>Mo & Di</strong><span>Ruhetag</span></div>
+    </div>
+  </div>
+  <div class="scroll-indicator" aria-hidden="true"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<div class="ink-divider" aria-hidden="true"><svg viewBox="0 0 1440 28" preserveAspectRatio="none"><path d="M0 14 Q180 0 360 14 Q540 28 720 14 Q900 0 1080 14 Q1260 28 1440 14 L1440 28 L0 28 Z" fill="#111111"/></svg></div>
+
+<!-- ABOUT -->
+<section id="about" aria-label="Über uns">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">Über uns</p>
+        <h2 class="section-title">Authentische Aromen aus China & Thailand</h2>
+        <p>Im Herzen von Herzogenrath-Kohlscheid vereinen wir die reichhaltigen Kochtraditionen Chinas und Thailands. Jedes Gericht wird mit frischen Zutaten und originalem Gewürzen zubereitet — für ein Geschmackserlebnis, das Asien direkt zu Ihnen nach Hause bringt.</p>
+        <p>Alle Hauptgerichte werden mit gekochtem Reis serviert. Wählen Sie beim MASI/BAMI aus Gebratener Reis oder Gebratenen Nudeln als Beilage.</p>
+        <div class="about-stat">
+          <div class="stat-box"><div class="num">70+</div><div class="lbl">Gerichte auf der Karte</div></div>
+          <div class="stat-box"><div class="num">6</div><div class="lbl">Hauptkategorien</div></div>
+          <div class="stat-box"><div class="num">5</div><div class="lbl">Tage geöffnet</div></div>
+          <div class="stat-box"><div class="num">2</div><div class="lbl">Küchen-Traditionen</div></div>
+        </div>
+      </div>
+      <div class="features-grid reveal" style="transition-delay:.15s">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg></div>
+          <h3>Frisch Gekocht</h3>
+          <p>Jede Bestellung wird frisch zubereitet — keine vorgekochten Gerichte, maximale Qualität.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h15v13H1zM16 8l5 3-5 3V8z"/></svg></div>
+          <h3>Schnelle Lieferung</h3>
+          <p>Wir bringen Ihr Essen frisch und heiß direkt an Ihre Haustür — zuverlässig und pünktlich.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Authentisch</h3>
+          <p>Originalrezepte und traditionelle Gewürze aus China und Thailand für echten Genuss.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ink-divider" aria-hidden="true"><svg viewBox="0 0 1440 28" preserveAspectRatio="none"><path d="M0 14 Q360 28 720 14 Q1080 0 1440 14 L1440 0 L0 0 Z" fill="#111111"/></svg></div>
+
+<!-- SPEISEKARTE -->
+<section id="karte" aria-label="Speisekarte">
+  <div class="container">
+    <div class="menu-header reveal">
+      <p class="section-label">Speisekarte</p>
+      <h2 class="section-title">Karte & Preise</h2>
+      <p class="menu-note">Alle Preise inkl. MwSt. · Gültig ab 29.04.2026 · <a href="https://www.ly-asia.de/images/Ly-Asia-Speisekarte.pdf" target="_blank" rel="noopener" download>Speisekarte als PDF herunterladen (541 KB)</a></p>
+    </div>
+
+    <div class="menu-tabs reveal" role="tablist" aria-label="Menü-Kategorien">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-masi" id="tab-masi" data-tab="masi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>
+        Reis & Nudeln
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-huhn" id="tab-huhn" data-tab="huhn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Hühnerfleisch
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-rind" id="tab-rind" data-tab="rind">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        Rindfleisch
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ente" id="tab-ente" data-tab="ente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Entengerichte
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-meer" id="tab-meer" data-tab="meer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        Meeresfrüchte & Spezialitäten
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-veg" id="tab-veg" data-tab="veg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 22 12 12"/><path d="M12 12c0-3.31 2.69-6 6-6 0 3.31-2.69 6-6 6z"/></svg>
+        Vegetarisch
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-menu" id="tab-menu" data-tab="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Menüs, Dessert & Getränke
+      </button>
+    </div>
+
+    <!-- MASI / BAMI -->
+    <div class="menu-panel active" id="panel-masi" role="tabpanel" aria-labelledby="tab-masi">
+      <div class="masi-info-box reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p><strong style="color:var(--gold)">Wählen Sie nach Ihrem Geschmack:</strong> Alle Gerichte in diesem Kasten können als <strong style="color:var(--red2)">MASI (Gebratener Reis A)</strong> oder als <strong style="color:var(--gold)">BAMI (Gebratene Nudeln B)</strong> bestellt werden. Der Preis ist für beide Varianten identisch.</p>
+      </div>
+      <div class="masi-badges" aria-label="Auswahloptionen">
+        <span class="masi-badge a">MASI — Gebratener Reis (A)</span>
+        <span class="masi-badge b">BAMI — Gebratene Nudeln (B)</span>
+      </div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 25</div><div class="name">mit Gemüse und Ei</div></div><div class="price">10,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 26</div><div class="name">mit Hühnerfleisch und Gemüse, Ei</div></div><div class="price">12,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 28</div><div class="name">mit Rindfleisch und Gemüse, Ei</div></div><div class="price">13,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 29</div><div class="name">mit Garnelen und Gemüse, Ei</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 30</div><div class="name">mit Hühner-, Rindfleisch und Gemüse, Ei</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 31</div><div class="name">mit Ente und Gemüse, Ei</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 38</div><div class="name">mit Tofu, Ei und Gemüse</div><div class="tags"><span class="tag tag-veg">vegetarisch</span></div></div><div class="price">11,00 €</div></div>
+      </div>
+      <div class="cat-header reveal"><h3>Knusprig paniertes Hühnerfilet</h3><p>Separat bestellbar — mit Gemüse und Ei</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 34</div><div class="name">Gebratene Nudeln mit knusprig paniertem Hühnerfilet, Gemüse und Ei</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 35</div><div class="name">Gebratener Reis mit knusprig paniertem Hühnerfilet, Gemüse und Ei</div></div><div class="price">13,50 €</div></div>
+      </div>
+    </div>
+
+    <!-- HÜHNERFLEISCH -->
+    <div class="menu-panel" id="panel-huhn" role="tabpanel" aria-labelledby="tab-huhn">
+      <div class="cat-header reveal"><h3>Hühnerfleisch Gerichte</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 40</div><div class="name">Hühnerfilet Chop-Suey mit Gemüse</div></div><div class="price">11,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 41</div><div class="name">Hühnerfilet mit Gemüse Soße in süßsaurer Soße</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">11,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 43</div><div class="name">Hühnerfilet Szechuan</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">11,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 44</div><div class="name">Hühnerfilet Kun-Bao mit Gemüse in Hoisin-Soße</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">11,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 45</div><div class="name">Hühnerfilet Curry mit Gemüse und Sahne</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">12,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 46</div><div class="name">Hühnerfilet mit Cashew-Kernen</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">12,00 €</div></div>
+      </div>
+      <div class="cat-header reveal"><h3>Knusprig paniert</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 47</div><div class="name">Knusprig paniertes Hühnerfilet mit Chop-Suey und Gemüse</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 48</div><div class="name">Knusprig paniertes Hühnerfilet mit Hoisin-Soße und Gemüse</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 49</div><div class="name">Knusprig paniertes Hühnerfilet mit süßsaurer Soße und Gemüse</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 50</div><div class="name">Knusprig paniertes Hühnerfilet mit Spezial-Soße und Gemüse</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 55</div><div class="name">Knusprig paniertes Hühnerfilet mit Erdnuss-Soße und Gemüse</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 61</div><div class="name">Hühnerfilet knusprig paniert mit Curry-Soße und Gemüse</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">13,50 €</div></div>
+      </div>
+      <div class="cat-header reveal"><h3>Hühnerfleisch — Thailändische Art</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 56</div><div class="name">Hühnerfilet mit Chilli und Thai-Basilikum mit Gemüse</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 57</div><div class="name">Hühnerfilet mit Rotem Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 58</div><div class="name">Hühnerfilet mit Grünem Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 59</div><div class="name">Hühnerfilet mit Erdnuss Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 60</div><div class="name">Hühnerfilet Massaman Curry mit Gemüse, Ananas und Kokosmilch</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">13,50 €</div></div>
+      </div>
+      <div class="cat-header reveal"><h3>Knusprige Hühner Gerichte (PA = paniert)</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 46 PA</div><div class="name">Knuspriges Hühnerfleisch mit Gemüse</div><div class="tags"><span class="tag tag-pa">paniert</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 56 PA</div><div class="name">Knuspriges Hühnerfilet mit Chili und Thai-Basilikum</div><div class="tags"><span class="tag tag-pa">paniert</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 57 PA</div><div class="name">Knuspriges Hühnerfilet mit Rotem Curry und Gemüse</div><div class="tags"><span class="tag tag-pa">paniert</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 58 PA</div><div class="name">Knuspriges Hühnerfilet mit Grünem Curry und Gemüse</div><div class="tags"><span class="tag tag-pa">paniert</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 59 PA</div><div class="name">Knuspriges Hühnerfilet mit Gemüse, Erdnuss und Curry</div><div class="tags"><span class="tag tag-pa">paniert</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 60 PA</div><div class="name">Knuspriges Hühnerfilet mit Gemüse, Massaman Curry, Kartoffeln, Ananas und Tomaten</div><div class="tags"><span class="tag tag-pa">paniert</span></div></div><div class="price">14,50 €</div></div>
+      </div>
+    </div>
+
+    <!-- RINDFLEISCH -->
+    <div class="menu-panel" id="panel-rind" role="tabpanel" aria-labelledby="tab-rind">
+      <div class="cat-header reveal"><h3>Rindfleisch Gerichte</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 100</div><div class="name">Rindfleisch Chop-Suey mit Gemüse</div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 101</div><div class="name">Rindfleisch mit Gemüse Soße in süßsaurer Soße</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 103</div><div class="name">Rindfleisch Szechuan mit Gemüse</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 104</div><div class="name">Rindfleisch Kun-Bao mit Gemüse in Hoisin-Soße</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 105</div><div class="name">Rindfleisch mit Zwiebeln</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">13,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 106</div><div class="name">Rindfleisch mit Spargel, Champignons in Spezial-Soße</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">13,50 €</div></div>
+      </div>
+      <div class="cat-header reveal"><h3>Rindfleisch — Thailändische Art</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 109</div><div class="name">Rindfleisch mit Chilli und Thai-Basilikum</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 110</div><div class="name">Rindfleisch mit Rotem Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 111</div><div class="name">Rindfleisch mit Grünem Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 112</div><div class="name">Rindfleisch mit Erdnuss Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">14,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 113</div><div class="name">Rindfleisch mit Massaman Curry, Ananas und Kokosmilch</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">14,50 €</div></div>
+      </div>
+    </div>
+
+    <!-- ENTENGERICHTE -->
+    <div class="menu-panel" id="panel-ente" role="tabpanel" aria-labelledby="tab-ente">
+      <div class="cat-header reveal"><h3>Gebackene Entengerichte</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="name">Ente Chop-Suey mit verschiedenen Gemüsesorten</div></div><div class="price">16,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente in süßsaurer Soße</div></div><div class="price">16,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente Szechuan mit Gemüse</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">16,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente Kun-Bao mit Gemüse in Hoisin-Soße</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">16,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente mit Gemüse in Spezial-Soße</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">16,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente mit Champignons und Erdnuss-Soße</div></div><div class="price">16,00 €</div></div>
+      </div>
+      <div class="cat-header reveal"><h3>Ente — Thailändische Art</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="name">Ente mit Thai-Basilikum</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">17,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente mit Rotem Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">17,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente mit Grünem Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">17,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente mit Erdnuss Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">17,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ente mit Massaman Curry, Ananas und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">17,00 €</div></div>
+      </div>
+    </div>
+
+    <!-- MEERESFRÜCHTE & SPEZIALITÄTEN -->
+    <div class="menu-panel" id="panel-meer" role="tabpanel" aria-labelledby="tab-meer">
+      <div class="cat-header reveal"><h3>Meeresfrüchte</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="name">Garnelen mit Gemüse in Rotem Curry und Kokosmilch</div><div class="tags"><span class="tag tag-scharf">scharf</span></div></div><div class="price">15,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Garnelen Chop-Suey mit verschiedenen Gemüsesorten</div></div><div class="price">15,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Garnelen mit süßsaurer Soße</div></div><div class="price">15,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Garnelen mit Spezial-Soße</div><div class="tags"><span class="tag tag-pikant">pikant</span></div></div><div class="price">15,00 €</div></div>
+      </div>
+      <div class="cat-header reveal"><h3>Ly-Asia Spezialitäten</h3><p>Alle mit gekochtem Reis · Hühnerfilet, Rindfleisch</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="name">Ente mit verschiedenen Fleischsorten</div><div class="tags"><span class="tag tag-special">Hausrezept</span></div></div><div class="price">15,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Knuspriges Hähnchen Spezial mit verschiedenen Fleischsorten</div><div class="tags"><span class="tag tag-special">Hausrezept</span></div></div><div class="price">15,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Gemischte Fleischsorten mit Garnelen in pikanter Soße</div><div class="tags"><span class="tag tag-special">Hausrezept</span></div></div><div class="price">15,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Spezialitäten mit Entenflisch, Hühnerflisch und Rindfleisch</div><div class="tags"><span class="tag tag-special">Hausrezept</span></div></div><div class="price">15,00 €</div></div>
+        <div class="menu-card"><div><div class="name">Ly-Asia mit Chilli und Basilikum</div><div class="tags"><span class="tag tag-scharf">scharf</span><span class="tag tag-special">Hausrezept</span></div></div><div class="price">15,00 €</div></div>
+      </div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:1.5rem;font-style:italic;" class="reveal">Party-Service auf Anfrage — rufen Sie uns an!</p>
+    </div>
+
+    <!-- VEGETARISCH -->
+    <div class="menu-panel" id="panel-veg" role="tabpanel" aria-labelledby="tab-veg">
+      <div class="cat-header reveal"><h3>Vegetarische Gerichte</h3><p>Mit gekochtem Reis</p></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 171</div><div class="name">Buddhistischer Teller Chop-Suey</div><div class="tags"><span class="tag tag-veg">vegetarisch</span></div></div><div class="price">9,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 172</div><div class="name">Buddhistischer Teller süßsauer</div><div class="tags"><span class="tag tag-veg">vegetarisch</span><span class="tag tag-scharf">scharf</span></div></div><div class="price">9,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 173</div><div class="name">Gebackenes Gemüse mit Rotem Curry und Kokosmilch</div><div class="tags"><span class="tag tag-veg">vegetarisch</span><span class="tag tag-scharf">scharf</span></div></div><div class="price">10,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 174</div><div class="name">Gebackener Tofu mit Gemüse und Glasnudeln</div><div class="tags"><span class="tag tag-veg">vegetarisch</span></div></div><div class="price">11,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 175</div><div class="name">Gebackener Tofu mit Gemüse und Rotem Curry, Kokosmilch</div><div class="tags"><span class="tag tag-veg">vegetarisch</span><span class="tag tag-scharf">scharf</span></div></div><div class="price">11,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 176</div><div class="name">Gebackener Tofu mit Gemüse und Grünem Curry, Kokosmilch</div><div class="tags"><span class="tag tag-veg">vegetarisch</span><span class="tag tag-scharf">scharf</span></div></div><div class="price">11,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 177</div><div class="name">Gebackener Tofu mit Gemüse und Erdnuss Curry, Kokosmilch</div><div class="tags"><span class="tag tag-veg">vegetarisch</span><span class="tag tag-scharf">scharf</span></div></div><div class="price">11,00 €</div></div>
+      </div>
+    </div>
+
+    <!-- MENÜS, DESSERT, GETRÄNKE -->
+    <div class="menu-panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu">
+      <div class="cat-header reveal"><h3>Menüs für 2 Personen</h3><p>Mit gekochtem Reis · Alle Gänge inbegriffen</p></div>
+      <div class="menues-grid reveal">
+        <div class="menue-card">
+          <div class="menue-num">Nr. 160 · Für 2 Personen</div>
+          <div class="menue-name">Kanton Menü</div>
+          <div class="menue-price">37,00 €</div>
+          <ul>
+            <li>Pekingsuppe nach Traditioneller Art</li>
+            <li>Knusprige Ente mit Champignons (pikant)</li>
+            <li>Rindfleisch Chop-Suey (verschiedene Gemüsesorten)</li>
+            <li>Gebackene Banane mit Honig</li>
+          </ul>
+        </div>
+        <div class="menue-card">
+          <div class="menue-num">Nr. 161 · Für 2 Personen</div>
+          <div class="menue-name">Thai's Menü</div>
+          <div class="menue-price">38,00 €</div>
+          <ul>
+            <li>Tom Yam Gung Suppe mit Kokosmilch</li>
+            <li>Hühnerfilet mit Chilli und Thai-Basilikum (scharf)</li>
+            <li>Knusprige Ente mit Massaman Curry und Kokosmilch (pikant)</li>
+            <li>Gebackene Banane mit Honig</li>
+          </ul>
+        </div>
+        <div class="menue-card">
+          <div class="menue-num">Nr. 162 · Für 2 Personen</div>
+          <div class="menue-name">China Thai Menü</div>
+          <div class="menue-price">37,00 €</div>
+          <ul>
+            <li>2 Frühlingsrollen mit süßsaurer Soße</li>
+            <li>Knusprige Ente mit Gemüse und süßsaurer Soße</li>
+            <li>Hühnerfilet mit Rotem Curry und Kokosmilch (scharf)</li>
+            <li>Gebackene Banane mit Honig</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cat-header reveal" style="margin-top:2.5rem"><h3>Dessert</h3></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 180</div><div class="name">Gebackene Banane mit Honig und Kokosflocken</div></div><div class="price">4,00 €</div></div>
+      </div>
+      <div class="cat-header reveal" style="margin-top:2.5rem"><h3>Getränke</h3></div>
+      <div class="menu-grid reveal">
+        <div class="menu-card"><div><div class="num">Nr. 189</div><div class="name">Flasche Wasser</div></div><div class="price">2,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 190</div><div class="name">Fanta, Cola Light, Cola, Coca Zero</div></div><div class="price">3,50 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 191</div><div class="name">Bitburger Pils (0,5 l inkl. Pfand)</div></div><div class="price">3,00 €</div></div>
+        <div class="menu-card"><div><div class="num">Nr. 194</div><div class="name">Pflaumenwein (0,5 l)</div></div><div class="price">7,90 €</div></div>
+      </div>
+    </div>
+
+    <!-- PDF Download -->
+    <div style="text-align:center;margin-top:3rem;" class="reveal">
+      <a href="https://www.ly-asia.de/images/Ly-Asia-Speisekarte.pdf" target="_blank" rel="noopener" download class="btn btn-outline" style="font-size:.82rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Vollständige Speisekarte als PDF herunterladen (541 KB · Gültig ab 29.04.2026)
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ink-divider" aria-hidden="true"><svg viewBox="0 0 1440 28" preserveAspectRatio="none"><path d="M0 14 Q180 28 360 14 Q540 0 720 14 Q900 28 1080 14 Q1260 0 1440 14 L1440 28 L0 28 Z" fill="#111111"/></svg></div>
+
+<!-- ÖFFNUNGSZEITEN -->
+<section id="oeffnungszeiten" aria-label="Öffnungszeiten">
+  <div class="container">
+    <div class="hours-layout">
+      <div class="reveal">
+        <p class="section-label">Öffnungszeiten</p>
+        <h2 class="section-title">Wann wir für Sie da sind</h2>
+        <p class="section-sub" style="margin-bottom:2rem">Frisch zubereitet — nur Abholung oder Lieferung.</p>
+        <div class="hours-card">
+          <div class="hours-row"><span class="day">Mittwoch – Freitag</span><span class="time"><span>11:30 – 14:30 Uhr</span><span>17:00 – 21:00 Uhr</span></span></div>
+          <div class="hours-row"><span class="day">Samstag</span><span class="time"><span>12:00 – 14:30 Uhr</span><span>17:00 – 21:00 Uhr</span></span></div>
+          <div class="hours-row"><span class="day">Sonntag & Feiertage</span><span class="time"><span>12:00 – 14:30 Uhr</span><span>17:00 – 21:00 Uhr</span></span></div>
+          <div class="hours-row"><span class="day" style="color:var(--muted)">Montag & Dienstag</span><span class="time closed">Ruhetag</span></div>
+          <div class="only-badge" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Speisen NUR zum Abholen oder Liefern — kein Dine-in
+          </div>
+        </div>
+      </div>
+      <div class="hours-right reveal" style="transition-delay:.15s">
+        <div class="deco-chinese" aria-hidden="true">营业</div>
+        <div class="phone-box">
+          <p>Jetzt Bestellen</p>
+          <a href="tel:024079087 93" aria-label="Anrufen 02407 90 87 93">02407 – 90 87 93</a>
+        </div>
+        <div class="address-box">
+          <strong>Ly-Asia | China-Thai Spezialitäten</strong>
+          <p>Markt 60<br>52134 Herzogenrath-Kohlscheid<br>(bei Aachen)</p>
+        </div>
+        <div style="text-align:center;opacity:.12" aria-hidden="true">
+          <svg width="100" height="130" viewBox="0 0 100 130" fill="none"><line x1="15" y1="0" x2="15" y2="130" stroke="#D4AF37" stroke-width="5"/><line x1="50" y1="15" x2="50" y2="130" stroke="#D4AF37" stroke-width="4"/><line x1="85" y1="0" x2="85" y2="115" stroke="#D4AF37" stroke-width="3"/><ellipse cx="15" cy="25" rx="5" ry="2.5" fill="#D4AF37"/><ellipse cx="15" cy="55" rx="5" ry="2.5" fill="#D4AF37"/><ellipse cx="15" cy="85" rx="5" ry="2.5" fill="#D4AF37"/><ellipse cx="15" cy="115" rx="5" ry="2.5" fill="#D4AF37"/><ellipse cx="50" cy="40" rx="4" ry="2" fill="#D4AF37"/><ellipse cx="50" cy="75" rx="4" ry="2" fill="#D4AF37"/><ellipse cx="50" cy="110" rx="4" ry="2" fill="#D4AF37"/><ellipse cx="85" cy="20" rx="3" ry="1.5" fill="#D4AF37"/><ellipse cx="85" cy="55" rx="3" ry="1.5" fill="#D4AF37"/><ellipse cx="85" cy="90" rx="3" ry="1.5" fill="#D4AF37"/><path d="M15 25 Q30 15 42 5" stroke="#D4AF37" stroke-width="1.2" fill="none"/><path d="M50 75 Q65 62 78 52" stroke="#D4AF37" stroke-width="1.2" fill="none"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIEFERSERVICE -->
+<section id="lieferservice" aria-label="Lieferservice">
+  <div class="container">
+    <div class="reveal">
+      <div class="delivery-hero">
+        <p class="section-label" style="justify-content:center">Lieferservice</p>
+        <h2 class="section-title">Wir bringen Asia direkt zu Ihnen</h2>
+        <p style="color:var(--muted);margin:.8rem auto;max-width:480px;font-size:.95rem;">Einfach anrufen — Gericht wählen, Adresse nennen, fertig. Wir liefern frisch und heiß.</p>
+        <a href="tel:024079087 93" class="delivery-number" aria-label="Bestellnummer 02407 90 87 93">02407 – 90 87 93</a>
+        <a href="tel:024079087 93" class="btn btn-gold" style="display:inline-flex;margin:0 auto;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3-8.63A2 2 0 0 1 3.78 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
+          Jetzt Anrufen & Bestellen
+        </a>
+      </div>
+    </div>
+    <div class="delivery-grid reveal" style="transition-delay:.1s">
+      <div class="delivery-card">
+        <div class="dc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#D4AF37" stroke-width="1.5" fill="rgba(212,175,55,.05)"/><path d="M16 24l5 5 11-11" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Einfach Bestellen</h3>
+        <p>Anrufen, Gericht wählen, Adresse nennen — kein Onlineformular nötig.</p>
+      </div>
+      <div class="delivery-card">
+        <div class="dc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#D4AF37" stroke-width="1.5" fill="rgba(212,175,55,.05)"/><circle cx="24" cy="24" r="7" stroke="#D4AF37" stroke-width="1.5"/><path d="M24 17v-5M24 36v-5M17 24h-5M36 24h-5" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>Schnelle Lieferung</h3>
+        <p>Frisch zubereitet und heiß geliefert — direkt an Ihre Haustür.</p>
+      </div>
+      <div class="delivery-card">
+        <div class="dc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#D4AF37" stroke-width="1.5" fill="rgba(212,175,55,.05)"/><path d="M14 28s3-4 10-4 10 4 10 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/><circle cx="20" cy="20" r="2.5" stroke="#D4AF37" stroke-width="1.5"/><circle cx="28" cy="20" r="2.5" stroke="#D4AF37" stroke-width="1.5"/></svg></div>
+        <h3>Auch Abholung</h3>
+        <p>Vorbestellen und frisch zubereitet direkt am Markt 60 abholen.</p>
+      </div>
+    </div>
+
+    <!-- Liefergebiete -->
+    <div class="reveal" style="margin-top:3rem">
+      <h3 style="font-family:'Playfair Display SC',serif;font-size:1.3rem;color:var(--text);margin-bottom:.3rem;">Liefergebiete & Mindestbestellwerte</h3>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.2rem;">Mindestbestellung ohne Getränke · Zzgl. Fahrtkosten laut Tabelle</p>
+      <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--glass);">
+        <table class="liefer-table" aria-label="Liefergebiete und Mindestbestellwerte">
+          <thead><tr><th>Mindestbestellung</th><th>Liefergebiet</th><th>Fahrtkosten</th></tr></thead>
+          <tbody>
+            <tr><td>18,50 €</td><td>Kohlscheid</td><td>inklusive</td></tr>
+            <tr><td>23,00 €</td><td>Pley, Bardenberg, Pannesheide und Niederbardenberg</td><td>+ 2,50 € Fahrtkosten</td></tr>
+            <tr><td>23,00 €</td><td>Horbach, Richterich, Wefelen, Straß und Berensberg</td><td>+ 3,00 € Fahrtkosten</td></tr>
+            <tr><td>26,30 €</td><td>Laurensberg, Würselen & Herzogenrath (bis Zentrum)</td><td>+ 3,50 € Fahrtkosten</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ink-divider" aria-hidden="true"><svg viewBox="0 0 1440 28" preserveAspectRatio="none"><path d="M0 14 Q360 0 720 14 Q1080 28 1440 14 L1440 28 L0 28 Z" fill="#1a1a1a"/></svg></div>
+
+<!-- IMPRESSUM -->
+<section id="impressum" aria-label="Impressum">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:2rem">
+      <p class="section-label">Rechtliches</p>
+      <h2 class="section-title">Impressum</h2>
+    </div>
+    <div class="impressum-grid">
+      <div class="impressum-card reveal"><h3>Betreiber</h3><p>Ly-Asia | China-Thai Spezialitäten<br>Markt 60<br>52134 Herzogenrath-Kohlscheid</p></div>
+      <div class="impressum-card reveal" style="transition-delay:.07s"><h3>Kontakt</h3><p>Telefon: <a href="tel:024079087 93">02407 – 90 87 93</a><br>Website: <a href="https://www.ly-asia.de" target="_blank" rel="noopener">www.ly-asia.de</a></p></div>
+      <div class="impressum-card reveal" style="transition-delay:.14s"><h3>Öffnungszeiten</h3><p>Mi–Fr: 11:30–14:30 & 17:00–21:00<br>Sa, So & Feiertage: 12:00–14:30 & 17:00–21:00<br>Mo & Di: Ruhetag</p></div>
+      <div class="impressum-card reveal" style="transition-delay:.21s"><h3>Service</h3><p>Speisen ausschließlich zum Abholen oder zur Lieferung. Kein Verzehr vor Ort.</p></div>
+      <div class="impressum-card reveal" style="transition-delay:.28s"><h3>Haftung</h3><p>Alle Angaben sind ohne Gewähr. Preise und Öffnungszeiten können sich ändern. Für aktuelle Informationen bitte anrufen.</p></div>
+      <div class="impressum-card reveal" style="transition-delay:.35s"><h3>Allergene</h3><p>Allergene und Zusatzstoffe können in unseren Gerichten enthalten sein. Bitte bei Unverträglichkeiten direkt erfragen.<br><br><em style="font-size:.75rem">1) mit Farbstoff 2) mit Antioxidationsmittel 3) koffeinhaltig 4) mit weniger Geschmacksverstärker</em></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div style="text-align:center;margin-bottom:2rem;opacity:.12" aria-hidden="true">
+    <svg width="180" height="30" viewBox="0 0 180 30" fill="none"><circle cx="18" cy="15" r="5" fill="#C0392B"/><circle cx="38" cy="10" r="4" fill="#C0392B"/><circle cx="58" cy="18" r="6" fill="#C0392B"/><circle cx="78" cy="10" r="4" fill="#C0392B"/><circle cx="90" cy="15" r="5" fill="#D4AF37"/><circle cx="102" cy="10" r="4" fill="#C0392B"/><circle cx="122" cy="18" r="6" fill="#C0392B"/><circle cx="142" cy="10" r="4" fill="#C0392B"/><circle cx="162" cy="15" r="5" fill="#C0392B"/><path d="M0 22 Q45 8 90 22 Q135 36 180 22" stroke="#D4AF37" stroke-width=".5" fill="none"/></svg>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Ly-Asia</div>
+      <p>Authentische China-Thai Küche im Herzen von Herzogenrath-Kohlscheid. Frisch gekocht, schnell geliefert.</p>
+      <span class="chinese" aria-hidden="true">李氏亚洲美食</span>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#start">Start</a></li>
+        <li><a href="#karte">Karte & Preise</a></li>
+        <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+        <li><a href="#lieferservice">Lieferservice</a></li>
+        <li><a href="#impressum">Impressum</a></li>
+        <li><a href="https://www.ly-asia.de/images/Ly-Asia-Speisekarte.pdf" target="_blank" rel="noopener" download>PDF Download</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt & Zeiten</h4>
+      <p><a href="tel:024079087 93" style="color:var(--gold);font-weight:700;font-size:1rem;">02407 – 90 87 93</a><br><br>Markt 60<br>52134 Herzogenrath-Kohlscheid<br><br>Mi–Fr: 11:30–14:30 & 17:00–21:00<br>Sa, So: 12:00–14:30 & 17:00–21:00<br>Mo & Di: Ruhetag</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Ly-Asia | China-Thai Spezialitäten · Herzogenrath-Kohlscheid</span>
+    <a href="#impressum">Impressum</a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Zurück nach oben">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  /* NAV */
+  const nav = document.getElementById('navbar');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 50);
+    backTop.classList.toggle('show', y > 400);
+  }, { passive: true });
+
+  /* HAMBURGER */
+  const hbtn = document.getElementById('hamburgerBtn');
+  const mmenu = document.getElementById('mobileMenu');
+  hbtn.addEventListener('click', () => {
+    const o = mmenu.classList.toggle('open');
+    hbtn.classList.toggle('open', o);
+    hbtn.setAttribute('aria-expanded', String(o));
+  });
+  mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mmenu.classList.remove('open'); hbtn.classList.remove('open'); hbtn.setAttribute('aria-expanded','false');
+  }));
+
+  /* BACK TO TOP */
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* TABS */
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+  tabBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      const panel = document.getElementById('panel-' + tab);
+      if (panel) {
+        panel.classList.add('active');
+        panel.querySelectorAll('.reveal').forEach(el => { el.classList.remove('visible'); setTimeout(() => el.classList.add('visible'), 10); });
+      }
+    });
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); tabBtns[(i+1) % tabBtns.length].focus(); tabBtns[(i+1) % tabBtns.length].click(); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); tabBtns[(i-1+tabBtns.length) % tabBtns.length].focus(); tabBtns[(i-1+tabBtns.length) % tabBtns.length].click(); }
+    });
+  });
+
+  /* SCROLL REVEAL */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ACTIVE NAV */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) navLinks.forEach(l => {
+        l.style.color = '';
+        if (l.getAttribute('href') === '#' + e.target.id) l.style.color = 'var(--gold)';
+      });
+    });
+  }, { threshold: 0.4 }).observe && sections.forEach(s => {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) navLinks.forEach(l => { l.style.color = ''; if (l.getAttribute('href') === '#'+e.target.id) l.style.color='var(--gold)'; }); });
+    }, { threshold: 0.4 }).observe(s);
+  });
+
+  /* PETALS */
+  const pc = document.getElementById('petalsContainer');
+  const cols = ['#C0392B','#E74C3C','#D4AF37','#F8C8C0','#FADADD'];
+  function petal() {
+    const p = document.createElement('div'); p.className = 'petal';
+    const sz = Math.random()*8+5, left = Math.random()*100, dur = Math.random()*10+8, delay = Math.random()*15;
+    p.style.cssText = `left:${left}%;width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:50% 0 50% 0;animation-duration:${dur}s;animation-delay:${delay}s;`;
+    pc.appendChild(p);
+    setTimeout(() => p.remove(), (dur+delay)*1000);
+  }
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    for (let i=0;i<12;i++) petal();
+    setInterval(petal, 3500);
+  }
+</script>
+</body>
+</html>
